@@ -47,3 +47,7 @@ Each folder has its own README with the scripts, their outputs, and the figure o
 ## Citation
 
 If you use this code or the dataset, please cite the paper above and the Mendeley dataset.
+
+## License
+
+This code is released under the MIT License (see `LICENSE`).
