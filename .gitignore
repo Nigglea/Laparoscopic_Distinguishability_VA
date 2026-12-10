@@ -221,3 +221,15 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+
+data/
+*.wav
+*.npy
+__pycache__/
+revision_metrics/
+figs_qualitative/
+figs_examples/
+*.png
+*.pdf
+*.asv
