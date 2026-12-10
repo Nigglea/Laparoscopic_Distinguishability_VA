@@ -1,0 +1,8 @@
+numpy
+pandas
+scipy
+scikit-learn
+matplotlib
+librosa==0.11.0
+fantasma        # continuous wavelet transform (Morse wavelet), used in tool/preprocess.py
+# cuML 25.08 is installed with RAPIDS (conda), see README.md
