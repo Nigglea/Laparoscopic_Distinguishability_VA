@@ -7,7 +7,7 @@ from sklearn.preprocessing import StandardScaler
 from tool import metrics
 
 # ================= CONFIG =================
-feats_path = "mfcc_feats_progressive.npy"   # generado por MFCC_progressive_umap.py
+feats_path = "mfcc_feats_progressive.npy"   # generado por 03_extract_mfcc.py
 order_path = "progressive_order.csv"
 ft = "MFCC"
 n_neighbors = 5

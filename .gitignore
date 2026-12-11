@@ -228,6 +228,9 @@ __marimo__/
 *.npy
 __pycache__/
 revision_metrics/
+revision_features/
+revision_envelope/
+umap_progressive2/
 figs_qualitative/
 figs_examples/
 *.png

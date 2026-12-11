@@ -4,7 +4,7 @@ from matplotlib.lines import Line2D
 from tool import figstyle
 
 # ================= CONFIG =================
-umap_csv = "umap_MFCC_paper.csv"        # generado por MFCC_umap_paper.py
+umap_csv = "umap_MFCC_paper.csv"        # generado por 04_umap_embedding.py
 out_name = "umap_MFCC_paper_v2"
 marker_size = 6
 

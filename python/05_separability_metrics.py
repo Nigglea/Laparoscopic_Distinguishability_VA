@@ -6,7 +6,7 @@ from sklearn.preprocessing import StandardScaler
 from tool import revision
 
 # ================= CONFIG =================
-feats_path = "mfcc_feats_progressive.npy"   # guardado por MFCC_progressive_umap.py
+feats_path = "mfcc_feats_progressive.npy"   # guardado por 03_extract_mfcc.py
 order_path = "progressive_order.csv"
 out_dir = "revision_metrics"
 k = 5
