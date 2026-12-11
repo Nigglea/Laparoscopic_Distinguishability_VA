@@ -8,22 +8,24 @@ The code characterizes vibroacoustic (VA) signals recorded at the proximal end o
 
 ## Data
 
-The recordings and annotations are available on Mendeley Data: [DOI v2].
+The recordings are available on Mendeley Data: https://doi.org/10.17632/nsj3pzvmdh.1. The dataset contains all recordings, including recordings that were not annotated for this study.
 
-Download the dataset into a folder named `data/` at the root of this repository:
+The annotations used in the paper are in the `annotations/` folder of this repository:
 
 ```
-data/
-├── *.wav                         recordings (16.67 kHz, 18 bit)
-├── groundtruth_extended.csv      all annotated events
-└── groundtruth_ieee_access.csv   1500 events used in the paper (15 actions x 100)
+annotations/
+├── groundtruth_extended.csv      all annotated events (manual onset and offset, refined t1, t2, t3, action, instrument, material)
+└── groundtruth_ieee_access.csv   1500 events used in the paper (15 actions x 100, random selection with seed 42)
 ```
+
+Download the recordings into a folder named `data/` at the root of this repository. The scripts read the recordings from `data/` and the annotations from `annotations/`.
 
 ## Repository structure
 
 ```
 Laparoscopic_Distinguishability_VA/
 ├── README.md
+├── annotations/  annotation files used in the paper
 ├── python/     event subset, MFCC features, UMAP, metrics, statistics, Figs. 7-8
 │   └── tool/   helper functions
 └── matlab/     envelope figures, Figs. 3-6
