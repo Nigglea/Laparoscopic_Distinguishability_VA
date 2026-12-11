@@ -1,8 +1,9 @@
 clear; clc;
+addpath('tool');
 
 %% ================= CONFIG =================
-signal_dirs   = ["../proof_of_concept/labels", "./tissue_interaction"];   % carpetas con los .wav
-metadata_path = "./groundtruth_ieee_access.csv";
+signal_dirs   = ["../data"];
+metadata_path = "../annotations/groundtruth_ieee_access.csv";
 n_events      = 10;          % primeros eventos por accion
 max_dur       = 1.5;         % largo de cada bloque (s)
 lpf           = 100;         % pasa bajos de la envolvente (Hz)

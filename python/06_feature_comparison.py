@@ -8,7 +8,7 @@ from tool import read, revision, preprocess,filters
 # ================= CONFIG =================
 order_path = "progressive_order.csv"          # mismo orden que las MFCC
 mfcc_path = "mfcc_feats_progressive.npy"
-signal_dirs = ["../proof_of_concept/labels", "./tissue_interaction"]   # agrega las carpetas que falten
+signal_dirs = ["../data"]
 out_dir = "revision_features"
 window_s, sr_ref = 2.54379069, 16667
 n_samples = int(np.round(window_s * sr_ref))   # misma ventana de contexto que las MFCC

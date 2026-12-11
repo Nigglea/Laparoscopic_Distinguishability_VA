@@ -1,8 +1,9 @@
 clear; clc;
+addpath('tool');
 
 %% ================= CONFIG =================
-signal_dirs   = ["../proof_of_concept/labels", "./tissue_interaction"];   % carpetas con los .wav
-metadata_path = "./groundtruth_ieee_access.csv";
+signal_dirs   = ["../data"];
+metadata_path = "../annotations/groundtruth_ieee_access.csv";
 n_examples    = 2;           % primeros eventos por accion
 lpf           = 100;         % pasa bajos de la envolvente (Hz)
 fs            = 16667;       % frecuencia de referencia
@@ -34,7 +35,7 @@ for fi = 1:size(figs, 1)
     ax = gobjects(n_examples, 2);
 
     for col = 1:2                                        % col 1 = sin contacto, col 2 = con contacto
-        ex = readtable("fig5_examples.csv", 'TextType', 'string');
+        ex = readtable("../python/fig5_examples.csv", 'TextType', 'string');
         ex = ex(ex.action == actions(col), :);
         meta_a = table();
         for k = 1:height(ex)
