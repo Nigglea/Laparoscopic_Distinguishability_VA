@@ -1,3 +1,4 @@
+addpath('tool');
 close all, clear all
 
 % misma fuente que el resto de las figuras (Computer Modern)
@@ -6,8 +7,8 @@ set(groot, 'defaultAxesTickLabelInterpreter', 'latex');
 set(groot, 'defaultColorbarTickLabelInterpreter', 'latex');
 
 % ================= CONFIG =================
-csv_path = '../../../groundtruth_ieee_access.csv';
-signal_dirs = {'../../../../proof_of_concept/labels', '../../../tissue_interaction'};  % agrega las carpetas que falten
+metadata_path = "../annotations/groundtruth_ieee_access.csv";
+signal_dirs = ["../data"];
 lpf = 100;                                        % Hz, igual que en el paper
 half_win_s = 0.75;                                % ventana de +-half_win_s alrededor de t3
 sr_ref = 16667;                                   % para fijar el mismo numero de muestras en todos los eventos
@@ -17,7 +18,7 @@ titulo = '(a) Grasper';
 etiquetas_y = {'Grasp close free', 'Grasp close'};    % alias de la Tabla 1
 out_name = 'fig6_grasper';
 
-T = readtable(csv_path, 'TextType', 'string');
+T = readtable(metadata_path, 'TextType', 'string');
 
 % ================= ENVOLVENTES =================
 E = cell(1, 2);  R = cell(1, 2);   % envolventes y |senal|
@@ -28,8 +29,8 @@ for c = 1:2
     for k = 1:height(d)
         f = '';
         for s = 1:numel(signal_dirs)
-            if isfile(fullfile(signal_dirs{s}, d.filename(k)))
-                f = fullfile(signal_dirs{s}, d.filename(k)); break
+            if isfile(fullfile(signal_dirs(s), d.filename(k)))
+                f = fullfile(signal_dirs(s), d.filename(k)); break
             end
         end
         if isempty(f), error('No encontrado: %s', d.filename(k)); end

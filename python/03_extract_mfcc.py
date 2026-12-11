@@ -8,8 +8,8 @@ from sklearn.preprocessing import StandardScaler
 from tool import read, feat
 
 # ================= CONFIG =================
-metadata_path = "./groundtruth_ieee_access.csv"
-signal_dirs = ["../proof_of_concept/labels", "./tissue_interaction"]   # agrega las carpetas que falten
+metadata_path = "../annotations/groundtruth_ieee_access.csv"
+signal_dirs = ["../data"]
 window_s = 2.54379069        # ventana de contexto fija (s)
 sr_ref = 16667               # frecuencia de referencia para fijar el largo de la ventana
 n_samples = int(np.round(window_s * sr_ref))   # mismo numero de muestras para todos los eventos

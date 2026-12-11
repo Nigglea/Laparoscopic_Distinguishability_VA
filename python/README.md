@@ -30,6 +30,8 @@ Run them in this order. Each script writes its outputs to the current folder unl
 | 10 | `10_plot_fig7_umap.py` | Plots the UMAP embedding of all actions | `fig7` (PNG, PDF) | Fig. 7 |
 | 11 | `11_plot_fig8_umap_panels.py` | Plots the same embedding with subsets of actions highlighted | `fig8_umap_panels` (PNG, PDF) | Fig. 8 |
 
+Step 2 is already done: its outputs are included in `../annotations/`. Run it only to rebuild the annotation files.
+
 ## Helper functions (`tool/`)
 
 | File | Content |
@@ -37,7 +39,9 @@ Run them in this order. Each script writes its outputs to the current folder unl
 | `read.py` | Reading of the recordings and of the annotation files |
 | `preprocess.py` | Event refinement with the continuous wavelet transform of the `fantasma` library (Morse wavelet, gamma = 3, beta = 20, 100-2500 Hz, 1% and 99% of the cumulative magnitude) |
 | `feat.py` | MFCC extraction (librosa) |
+| `filters.py` | Wavelet decomposition filters and homomorphic envelope filtering |
 | `metrics.py` | Clustering metrics for the embedding |
+| `postprocess.py` | Symmetric padding utilities for signal segments |
 | `revision.py` | kNN purity, per-label and pair metrics, envelope descriptors, Cliff's delta, Holm correction, band-energy and STFT features |
 | `figstyle.py` | Color palette, action names, and figure style shared by all figures |
 

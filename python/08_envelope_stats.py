@@ -6,8 +6,8 @@ from scipy.stats import mannwhitneyu
 from tool import read, revision, preprocess,filters   # Homomorphic_Envelope_with_Hilbert esta en preprocess (ajustar si no)
 
 # ================= CONFIG =================
-metadata_path = "./groundtruth_ieee_access.csv"
-signal_dirs = ["../proof_of_concept/labels", "./tissue_interaction"]   # agrega las carpetas que falten
+metadata_path = "../annotations/groundtruth_ieee_access.csv"
+signal_dirs = ["../data"]
 out_dir = "revision_envelope"
 lpf_hz = 100
 f_min, f_max = 100, 2500      # rango de la CWT para el refinamiento (igual que t1/t2)

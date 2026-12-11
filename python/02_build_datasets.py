@@ -2,9 +2,9 @@ import numpy as np
 import pandas as pd
 
 # ================= CONFIG =================
-merged_path = "groundtruth_merged_labels.csv"
-extended_path = "groundtruth_extended.csv"
-subset_path = "groundtruth_ieee_access.csv"
+merged_path = "../annotations/groundtruth_merged_labels.csv"
+extended_path = "../annotations/groundtruth_extended.csv"
+subset_path = "../annotations/groundtruth_ieee_access.csv"
 availability_path = "availability_ieee_access.csv"
 n_per_action = 100
 seed = 42
