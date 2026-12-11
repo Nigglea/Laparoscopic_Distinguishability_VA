@@ -2,8 +2,8 @@ import numpy as np
 import pandas as pd
 
 # ================= CONFIG =================
-desc_path = "revision_envelope/envelope_descriptors.csv"      # salida de 42_envelope_stats.py
-out_path = "fig5_examples.csv"              # lo lee matlab/plot_ejemplos_v2.m
+desc_path = "envelope_descriptors.csv"      # salida de 08_envelope_stats.py
+out_path = "fig5_examples.csv"              # lo lee matlab/fig5_examples.m
 actions = ["grasp-close-free", "grasp-close", "cut-close-free", "cut-foam"]
 descriptors = ["peak_amplitude", "mean_amplitude", "high_energy_s", "n_peaks", "dur_refined_1_99_s"]
 n_examples = 2

@@ -18,21 +18,23 @@ Run them in this order. Each script writes its outputs to the current folder unl
 
 | # | Script | What it does | Output | Used in the paper |
 |---|---|---|---|---|
-| 1 | `05_build_datasets.py` | Builds the full annotation file and the subset of 1500 events (100 per action, seed 42) | `groundtruth_extended.csv`, `groundtruth_ieee_access.csv` | Dataset (already included in the Mendeley data) |
-| 2 | `MFCC_progressive_umap.py` | Extracts the MFCC of each event from a 2.54 s window centered on the refined event | `mfcc_feats_progressive.npy`, `progressive_order.csv` | Section II-B4 |
-| 3 | `MFCC_umap_paper.py` | Standardizes the features (z-score) and computes the UMAP embedding | `umap_MFCC_paper.csv` | Embedding of Figs. 7 and 8 |
-| 4 | `40_revision_metrics.py` | Silhouette and kNN purity in the original space and in UMAP, per action and per pair; UMAP sensitivity to n_neighbors and seeds | `revision_metrics/*.csv` | Section III-B, Table 4 |
-| 5 | `43_feature_comparison.py` | Compares MFCC with simple descriptors and short-time band energies using the same protocol | `comparison_global.csv`, `comparison_pairs.csv` | Section III-B1, Table 3 |
-| 6 | `44_neighbor_confusion.py` | Fraction of neighbors of each action that belong to each other action | `neighbor_confusion_original.csv`, `neighbor_confusion_umap.csv` | Section III-B |
-| 7 | `42_envelope_stats.py` | Envelope descriptors for the pairs with and without contact; Mann-Whitney U, Holm correction, Cliff's delta | `envelope_descriptors.csv`, `envelope_stats.csv` | Section III-A, Table 2 |
-| 8 | `45_fig5_examples.py` | Selects the two events of each action closest to the median of the envelope descriptors | `fig5_examples.csv` | Fig. 5 (read by `matlab/plot_ejemplos_v2.m`) |
-| 9 | `plot_umap_paper.py` | Plots the UMAP embedding of all actions | `fig7` (PNG, PDF) | Fig. 7 |
-| 10 | `plot_umap_panels_v2.py` | Plots the same embedding with subsets of actions highlighted | `fig8_umap_panels` (PNG, PDF) | Fig. 8 |
+| 1 | `01_refine_events.py` | Refines the event boundaries with the continuous wavelet transform and computes the event center t3, used to extract the fixed 2.54 s window with the surrounding signal (context padding) | `groundtruth_centered_cwt.csv` (annotations with t1, t2 and t3) | Section II-B1 |
+| 2 | `02_build_datasets.py` | Builds the full annotation file and the subset of 1500 events (100 per action, seed 42) | `groundtruth_extended.csv`, `groundtruth_ieee_access.csv` | Dataset (already included in the Mendeley data) |
+| 3 | `03_extract_mfcc.py` | Extracts the MFCC of each event from a 2.54 s window centered on the refined event | `mfcc_feats_progressive.npy`, `progressive_order.csv` | Section II-B4 |
+| 4 | `04_umap_embedding.py` | Standardizes the features (z-score) and computes the UMAP embedding | `umap_MFCC_paper.csv` | Embedding of Figs. 7 and 8 |
+| 5 | `05_separability_metrics.py` | Silhouette and kNN purity in the original space and in UMAP, per action and per pair; UMAP sensitivity to n_neighbors and seeds | `revision_metrics/*.csv` | Section III-B, Table 4 |
+| 6 | `06_feature_comparison.py` | Compares MFCC with simple descriptors and short-time band energies using the same protocol | `comparison_global.csv`, `comparison_pairs.csv` | Section III-B1, Table 3 |
+| 7 | `07_neighbor_confusion.py` | Fraction of neighbors of each action that belong to each other action | `neighbor_confusion_original.csv`, `neighbor_confusion_umap.csv` | Section III-B |
+| 8 | `08_envelope_stats.py` | Envelope descriptors for the pairs with and without contact; Mann-Whitney U, Holm correction, Cliff's delta | `envelope_descriptors.csv`, `envelope_stats.csv` | Section III-A, Table 2 |
+| 9 | `09_select_fig5_examples.py` | Selects the two events of each action closest to the median of the envelope descriptors | `fig5_examples.csv` | Fig. 5 (read by `matlab/fig5_examples.m`) |
+| 10 | `10_plot_fig7_umap.py` | Plots the UMAP embedding of all actions | `fig7` (PNG, PDF) | Fig. 7 |
+| 11 | `11_plot_fig8_umap_panels.py` | Plots the same embedding with subsets of actions highlighted | `fig8_umap_panels` (PNG, PDF) | Fig. 8 |
 
 ## Helper functions (`tool/`)
 
 | File | Content |
 |---|---|
+| `read.py` | Reading of the recordings and of the annotation files |
 | `preprocess.py` | Event refinement with the continuous wavelet transform of the `fantasma` library (Morse wavelet, gamma = 3, beta = 20, 100-2500 Hz, 1% and 99% of the cumulative magnitude) |
 | `feat.py` | MFCC extraction (librosa) |
 | `metrics.py` | Clustering metrics for the embedding |

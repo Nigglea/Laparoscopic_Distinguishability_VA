@@ -35,7 +35,7 @@ Each folder has its own README with the scripts, their outputs, and the figure o
 ## Order of execution
 
 1. Run the Python scripts as described in `python/README.md`.
-2. Run the MATLAB scripts as described in `matlab/README.md`. `plot_ejemplos_v2.m` (Fig. 5) reads `fig5_examples.csv`, which is produced by `python/45_fig5_examples.py`.
+2. Run the MATLAB scripts as described in `matlab/README.md`. `fig5_examples.m` (Fig. 5) reads `fig5_examples.csv`, which is produced by `python/09_select_fig5_examples.py`.
 
 ## Reproducibility
 
